@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saad-structlab-pro-v12-47-arch-openings-3d';
+const CACHE_NAME = 'saad-structlab-pro-v12-48-backup-masonry';
 const ASSETS = [
   './',
   './index.html',

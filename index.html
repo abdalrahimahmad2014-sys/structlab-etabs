@@ -1781,6 +1781,7 @@
               <option value="block">بلوك إسمنتي</option>
               <option value="stone">حجر / رملي</option>
             </select>
+            <button id="btnOpenMasonrySpec3D" type="button" class="shrink-0 whitespace-nowrap bg-amber-900/60 hover:bg-amber-700/70 text-amber-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-amber-500/50 backdrop-blur" title="إدخال مقاسات الطوب الأحمر أو البلوك أو الحجر">📐 مقاسات الطوب</button>
             <button id="btnWB3DRoofToggle" type="button" class="shrink-0 whitespace-nowrap bg-orange-500/20 hover:bg-orange-500/35 text-orange-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-orange-400/60 backdrop-blur" title="إظهار أو إخفاء البلاطة العلوية لرؤية الغرف بالداخل">🏠 السقف: ✓</button>
             <button id="btnWB3DOpenings" type="button" class="shrink-0 whitespace-nowrap bg-sky-500/20 hover:bg-sky-500/35 text-sky-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-sky-400/60 backdrop-blur" title="إظهار أو إخفاء الأبواب والشبابيك والأعتاب">🪟 الفتحات: ✓</button>
             <button id="btnWB3DUseArchOpens" type="button" class="shrink-0 whitespace-nowrap bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-cyan-400/60 backdrop-blur" title="ربط الأبواب والشبابيك اليدوية من المسقط المعماري مباشرة داخل المجسم 3D">📌 فتحات المعماري: ✓</button>
@@ -2645,6 +2646,7 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button id="btnExportJSON" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg">تصدير نسخة احتياطية (JSON)</button>
+              <button id="btnOpenBackupCenter" type="button" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/60 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shadow">💾 مركز الحفظ والنسخ الاحتياطي (مُطوّر للجوال)</button>
               <label class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
                 <span>استيراد مشروع (JSON)</span>
                 <input id="inpImportJSON" type="file" accept=".json,application/json" class="hidden" />
@@ -4304,6 +4306,7 @@
             </div>
             <div class="flex flex-wrap gap-1.5 no-print">
               <button type="button" id="btnWBFOpen3D" class="bg-orange-600 hover:bg-orange-500 border border-orange-400/70 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg shadow transition">🧱 عرض في 3D</button>
+              <button type="button" id="btnOpenMasonrySpecWB" class="bg-amber-800/80 hover:bg-amber-700 border border-amber-500/50 text-amber-100 text-[11px] font-bold px-2.5 py-1.5 rounded-lg shadow transition">📐 مقاسات الطوب</button>
               <button type="button" id="btnWBFImportProj" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">↙ استيراد أبعاد المشروع</button>
               <button type="button" id="btnWBFExportCSV" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">⬇ تصدير جدول الحوائط CSV</button>
               <button type="button" id="btnWBFPrint" class="bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">🖨️ طباعة تقرير المبنى</button>
@@ -9697,7 +9700,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url; a.download = 'SAAD_structLab_pro_Project.json';
-        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 15000);
         showToast('تم تصدير ملف المشروع (JSON)');
       });
       if ($('inpImportJSON')) $('inpImportJSON').addEventListener('change', e => {
@@ -20584,6 +20587,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           هالك %
           <input id="inpWBBbsWaste" type="number" min="0" max="25" step="1" value="5" class="w-11 bg-slate-950 border border-slate-600 rounded px-1 py-0.5 text-[11px] text-amber-200 text-center" />
         </label>
+        <button id="btnOpenMasonrySpecBBS" type="button" class="bg-amber-800/80 hover:bg-amber-700 text-amber-100 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">📐 مقاسات الطوب</button>
         <button id="btnWBBbsCsv" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">CSV</button>
         <button id="btnWBBbsPrint" type="button" class="bg-sky-700 hover:bg-sky-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">طباعة / PDF</button>
         <button id="btnWBBbsClose" type="button" class="bg-slate-800 hover:bg-rose-700 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg">✕</button>
@@ -21057,7 +21061,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
 
     // Masonry unit count estimate (red brick ~ 600/m³, cement block 40×20×20 ~ 12.5/m² face)
-    const bricksPerM3 = wb3d.mat === 'block' ? 56 : (wb3d.mat === 'stone' ? 120 : 580);
+    const _mspec = (typeof window.__getMasonrySpec === 'function') ? window.__getMasonrySpec(wb3d.mat) : null;
+    const bricksPerM3 = (_mspec && _mspec.unitsPerM3 > 0) ? _mspec.unitsPerM3 : (wb3d.mat === 'block' ? 56 : (wb3d.mat === 'stone' ? 120 : 580));
     const masonryUnits = Math.ceil(stats.masonryVol * bricksPerM3 * wMult);
     const unitLabel = wb3d.mat === 'block' ? 'بلوكة' : (wb3d.mat === 'stone' ? 'حجر' : 'طوبة');
 
@@ -21589,6 +21594,492 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWB3D);
   else initWB3D();
+})();
+</script>
+
+<!-- === v12.48 BACKUP & SAVE CENTER MODAL (ANDROID-READY) === -->
+<div id="backupCenterModal" class="hidden fixed inset-0 z-[130] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" dir="rtl">
+  <div class="bg-slate-900 border border-emerald-500/50 rounded-t-2xl sm:rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between gap-2 px-4 py-3 bg-slate-950 border-b border-slate-800">
+      <div>
+        <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">💾 مركز الحفظ والنسخ الاحتياطي (مُطوّر للهاتف)</h3>
+        <p id="backupStatusLine" class="text-[10.5px] text-slate-400">يشمل المشروع + المعماري + الفتحات اليدوية + مقاسات الطوب + مكتبة المشاريع</p>
+      </div>
+      <button id="btnCloseBackupCenter" type="button" class="bg-slate-800 hover:bg-rose-700 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg">✕</button>
+    </div>
+    <div class="p-3 sm:p-4 overflow-y-auto space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button id="btnBCDownloadFile" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow">⬇ تنزيل ملف JSON</button>
+        <button id="btnBCShareFile" type="button" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow">📤 مشاركة / حفظ بالهاتف</button>
+        <button id="btnBCCopyJson" type="button" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow">📋 نسخ النص JSON</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+        <button id="btnBCSaveLocalSnap" type="button" class="bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">📸 حفظ لقطة محلية الآن</button>
+        <label class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+          📂 استيراد ملف JSON
+          <input id="inpBCRestoreFile" type="file" accept=".json,application/json,text/plain" class="hidden" />
+        </label>
+        <span id="bcFeedbackMsg" class="text-[10.5px] text-emerald-300 font-semibold"></span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-slate-200">النسخ الاحتياطية المحلية داخل الهاتف (آخر 5 لقطات):</div>
+        <div id="bcSnapList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+      </div>
+      <details class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+        <summary class="text-[11px] font-bold text-cyan-300 cursor-pointer">📥 استعادة عبر لصق نص JSON مباشرة (بديل مضمون لأندرويد WebView)</summary>
+        <div class="mt-2 space-y-2">
+          <textarea id="txtBCPasteJson" rows="4" placeholder='الصق محتوى النسخة الاحتياطية JSON هنا...' class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-[10.5px] text-slate-100 font-mono ltr"></textarea>
+          <button id="btnBCRestorePaste" type="button" class="w-full bg-cyan-700 hover:bg-cyan-600 text-white text-[11px] font-extrabold py-2 rounded-lg">استعادة البيانات من النص</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- === v12.48 MASONRY UNIT DIMENSIONS MODAL (BRICK / BLOCK / STONE) === -->
+<div id="masonrySpecModal" class="hidden fixed inset-0 z-[135] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" dir="rtl">
+  <div class="bg-slate-900 border border-amber-500/50 rounded-t-2xl sm:rounded-2xl w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between gap-2 px-4 py-3 bg-slate-950 border-b border-slate-800">
+      <div>
+        <h3 class="text-sm sm:text-base font-extrabold text-amber-300">📐 مقاسات الطوب / البلوك / الحجر</h3>
+        <p class="text-[10.5px] text-slate-400">تُستخدم تلقائيًا في حساب العدد داخل 3D وجدول BBS والكميات</p>
+      </div>
+      <button id="btnCloseMasonrySpec" type="button" class="bg-slate-800 hover:bg-rose-700 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg">✕</button>
+    </div>
+    <div class="p-4 overflow-y-auto space-y-3">
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-ms-type="brick" class="ms-type-btn py-2 rounded-xl border text-xs font-extrabold">🧱 طوب أحمر</button>
+        <button type="button" data-ms-type="block" class="ms-type-btn py-2 rounded-xl border text-xs font-extrabold">⬜ بلوك إسمنتي</button>
+        <button type="button" data-ms-type="stone" class="ms-type-btn py-2 rounded-xl border text-xs font-extrabold">🪨 حجر</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="msPresetsRow"></div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="space-y-1 text-[11px] font-bold text-slate-300">
+          الطول L (cm)
+          <input id="inpMsL" type="number" step="0.5" min="5" max="100" class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-600 text-white text-sm ltr text-center" />
+        </label>
+        <label class="space-y-1 text-[11px] font-bold text-slate-300">
+          العرض W (cm)
+          <input id="inpMsW" type="number" step="0.5" min="4" max="60" class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-600 text-white text-sm ltr text-center" />
+        </label>
+        <label class="space-y-1 text-[11px] font-bold text-slate-300">
+          الارتفاع H (cm)
+          <input id="inpMsH" type="number" step="0.5" min="3" max="60" class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-600 text-white text-sm ltr text-center" />
+        </label>
+        <label class="space-y-1 text-[11px] font-bold text-slate-300">
+          سُمك المونة / اللحام (cm)
+          <input id="inpMsJ" type="number" step="0.1" min="0" max="5" class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-600 text-white text-sm ltr text-center" />
+        </label>
+      </div>
+      <div id="msCalcSummary" class="grid grid-cols-2 gap-2 bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px]"></div>
+      <button id="btnSaveMasonrySpec" type="button" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold py-2.5 rounded-xl shadow">✓ حفظ المقاسات وتطبيقها في 3D والكميات</button>
+    </div>
+  </div>
+</div>
+
+<script id="v1248BackupAndMasonryScript">
+(function () {
+  const byId = id => document.getElementById(id);
+  const BACKUP_KEYS = [
+    'saad_arch_bay_rooms_v1',
+    'saad_arch_manual_cols_v1',
+    'saad_arch_openings_v1',
+    'saad_arch_freecad_v1',
+    'saad_arch_layers_v1',
+    'saad_projects_library_v1',
+    'saad_masonry_spec_v1',
+    'structlab_multi_projects_v8'
+  ];
+  const AUTO_SNAP_KEY = 'saad_auto_backups_v1';
+  const MASONRY_KEY = 'saad_masonry_spec_v1';
+
+  const DEFAULT_MASONRY = {
+    brick: { L: 20, W: 10, H: 5.5, J: 1.2 }, // Sudanese standard red brick (cm)
+    block: { L: 40, W: 20, H: 20, J: 1.5 },  // Standard hollow cement block (cm)
+    stone: { L: 30, W: 20, H: 15, J: 1.5 }   // Building stone (cm)
+  };
+  const MASONRY_PRESETS = {
+    brick: [
+      { label: 'طوب سوداني (20×10×5.5)', L: 20, W: 10, H: 5.5, J: 1.2 },
+      { label: 'طوب أحمر قياسي (24×11.5×6.5)', L: 24, W: 11.5, H: 6.5, J: 1.2 },
+      { label: 'طوب دوبل (25×12×12)', L: 25, W: 12, H: 12, J: 1.2 }
+    ],
+    block: [
+      { label: 'بلوك 20 (40×20×20)', L: 40, W: 20, H: 20, J: 1.5 },
+      { label: 'بلوك 15 (40×20×15)', L: 40, W: 20, H: 15, J: 1.5 },
+      { label: 'بلوك 10 (40×20×10)', L: 40, W: 20, H: 10, J: 1.2 }
+    ],
+    stone: [
+      { label: 'حجر قياسي (30×20×15)', L: 30, W: 20, H: 15, J: 1.5 },
+      { label: 'حجر كبير (40×20×20)', L: 40, W: 20, H: 20, J: 1.5 },
+      { label: 'حجر واجهة (25×15×12)', L: 25, W: 15, H: 12, J: 1.2 }
+    ]
+  };
+
+  function loadMasonryAll() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(MASONRY_KEY) || '{}') || {};
+      return {
+        brick: Object.assign({}, DEFAULT_MASONRY.brick, saved.brick || {}),
+        block: Object.assign({}, DEFAULT_MASONRY.block, saved.block || {}),
+        stone: Object.assign({}, DEFAULT_MASONRY.stone, saved.stone || {})
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT_MASONRY));
+    }
+  }
+
+  function calcMasonryMetrics(spec) {
+    const L = Math.max(1, Number(spec.L) || 20);
+    const W = Math.max(1, Number(spec.W) || 10);
+    const H = Math.max(1, Number(spec.H) || 5.5);
+    const J = Math.max(0, Number(spec.J) || 1.2);
+    const unitVolCm3 = L * W * H;
+    const modVolCm3 = (L + J) * (W + J) * (H + J);
+    const unitsPerM3 = Math.round(1000000 / modVolCm3);
+    const unitsPerM2 = Math.round(10000 / ((L + J) * (H + J)));
+    const mortarPerM3 = Math.max(0, 1 - (unitsPerM3 * unitVolCm3) / 1000000);
+    return { L, W, H, J, unitVolCm3, modVolCm3, unitsPerM3, unitsPerM2, mortarPerM3 };
+  }
+
+  window.__getMasonrySpec = function (kind) {
+    const all = loadMasonryAll();
+    const k = (kind === 'block' || kind === 'stone') ? kind : 'brick';
+    return calcMasonryMetrics(all[k]);
+  };
+
+  // === BACKUP CENTER ===
+  function collectFullBackupObject() {
+    const extras = {};
+    BACKUP_KEYS.forEach(k => {
+      try {
+        const raw = localStorage.getItem(k);
+        if (raw != null) extras[k] = raw;
+      } catch (e) {}
+    });
+    return {
+      app: 'SAAD_structLab_pro',
+      version: 'v12.48',
+      createdAt: new Date().toISOString(),
+      state: (typeof state !== 'undefined') ? state : {},
+      extras
+    };
+  }
+
+  function restoreFullBackupObject(obj) {
+    if (!obj || typeof obj !== 'object') throw new Error('ملف غير صالح');
+    if (obj.extras && typeof obj.extras === 'object') {
+      Object.keys(obj.extras).forEach(k => {
+        try {
+          if (typeof obj.extras[k] === 'string') localStorage.setItem(k, obj.extras[k]);
+          else localStorage.setItem(k, JSON.stringify(obj.extras[k]));
+        } catch (e) {}
+      });
+    }
+    if (obj.state && typeof state !== 'undefined') {
+      Object.assign(state, obj.state);
+      if (typeof analyzeAndRender === 'function') analyzeAndRender();
+      if (typeof renderArchSuite === 'function') renderArchSuite();
+      if (typeof render3D === 'function') render3D();
+    } else if (!obj.extras) {
+      // Legacy plain state JSON
+      if (typeof state !== 'undefined') {
+        Object.assign(state, obj);
+        if (typeof analyzeAndRender === 'function') analyzeAndRender();
+      }
+    }
+  }
+
+  function setBcMsg(msg, isErr) {
+    const el = byId('bcFeedbackMsg');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = `text-[10.5px] font-semibold ${isErr ? 'text-rose-300' : 'text-emerald-300'}`;
+  }
+
+  function smartDownloadText(filename, text, mime) {
+    const blob = new Blob([text], { type: mime || 'application/octet-stream' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      try { a.remove(); } catch (e) {}
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 15000);
+    setBcMsg('تم بدء تنزيل الملف — إذا لم يظهر في الجوال استخدم «مشاركة / حفظ بالهاتف»');
+    if (typeof showToast === 'function') showToast('تم بدء تنزيل النسخة الاحتياطية ⬇');
+  }
+
+  async function shareBackupFile(filename, text) {
+    try {
+      const file = new File([text], filename, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: 'SAAD structLab Backup', text: 'نسخة احتياطية كاملة للمشروع', files: [file] });
+        setBcMsg('تمت مشاركة/حفظ الملف بنجاح ✓');
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: filename, text });
+        setBcMsg('تمت مشاركة النص الاحتياطي بنجاح ✓');
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+    smartDownloadText(filename, text, 'application/octet-stream');
+  }
+
+  async function copyBackupText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        setBcMsg('تم نسخ النسخة الاحتياطية JSON للحافظة ✓');
+        if (typeof showToast === 'function') showToast('تم نسخ JSON للحافظة 📋');
+        return;
+      }
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      setBcMsg('تم نسخ النسخة الاحتياطية JSON للحافظة ✓');
+      if (typeof showToast === 'function') showToast('تم نسخ JSON للحافظة 📋');
+    } catch (err) {
+      setBcMsg('تعذر النسخ التلقائي — استخدم المشاركة أو التنزيل', true);
+    }
+    ta.remove();
+  }
+
+  function loadAutoSnaps() {
+    try { return JSON.parse(localStorage.getItem(AUTO_SNAP_KEY) || '[]') || []; } catch (e) { return []; }
+  }
+
+  function saveAutoSnap(label) {
+    const snaps = loadAutoSnaps();
+    const payload = collectFullBackupObject();
+    snaps.unshift({
+      id: Date.now(),
+      label: label || ('لقطة ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })),
+      at: new Date().toLocaleString('ar-EG'),
+      payload
+    });
+    const trimmed = snaps.slice(0, 5);
+    try { localStorage.setItem(AUTO_SNAP_KEY, JSON.stringify(trimmed)); } catch (e) {}
+    renderAutoSnaps();
+    setBcMsg('تم حفظ لقطة احتياطية داخل الهاتف ✓');
+  }
+
+  function renderAutoSnaps() {
+    const list = byId('bcSnapList');
+    if (!list) return;
+    const snaps = loadAutoSnaps();
+    if (!snaps.length) {
+      list.innerHTML = '<div class="text-[10.5px] text-slate-400 text-center py-2 border border-dashed border-slate-700 rounded-lg">لا توجد لقطات محلية بعد — اضغط «حفظ لقطة محلية الآن».</div>';
+      return;
+    }
+    list.innerHTML = snaps.map(s =>
+      `<div class="flex items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2">
+         <div class="min-w-0">
+           <div class="text-[11px] font-bold text-slate-100 truncate">${s.label}</div>
+           <div class="text-[9.5px] text-slate-400 ltr">${s.at}</div>
+         </div>
+         <div class="flex items-center gap-1 shrink-0">
+           <button type="button" data-bc-restore="${s.id}" class="bg-emerald-700 hover:bg-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded">استعادة</button>
+           <button type="button" data-bc-del="${s.id}" class="bg-rose-900/70 hover:bg-rose-800 text-rose-200 text-[10px] font-bold px-2 py-1 rounded">حذف</button>
+         </div>
+       </div>`
+    ).join('');
+    list.querySelectorAll('[data-bc-restore]').forEach(btn => {
+      btn.onclick = () => {
+        const snap = loadAutoSnaps().find(x => String(x.id) === btn.dataset.bcRestore);
+        if (!snap) return;
+        try {
+          restoreFullBackupObject(snap.payload);
+          setBcMsg('تمت استعادة اللقطة بنجاح ✓');
+          if (typeof showToast === 'function') showToast('تمت استعادة النسخة المحلية ✓');
+        } catch (e) { setBcMsg('فشل استعادة اللقطة', true); }
+      };
+    });
+    list.querySelectorAll('[data-bc-del]').forEach(btn => {
+      btn.onclick = () => {
+        const rem = loadAutoSnaps().filter(x => String(x.id) !== btn.dataset.bcDel);
+        try { localStorage.setItem(AUTO_SNAP_KEY, JSON.stringify(rem)); } catch (e) {}
+        renderAutoSnaps();
+      };
+    });
+  }
+
+  function openBackupCenter() {
+    renderAutoSnaps();
+    byId('backupCenterModal')?.classList.remove('hidden');
+  }
+
+  // === MASONRY SPEC MODAL ===
+  let activeMsType = 'brick';
+
+  function renderMasonrySpecModal() {
+    const all = loadMasonryAll();
+    const cur = all[activeMsType] || DEFAULT_MASONRY.brick;
+    document.querySelectorAll('.ms-type-btn').forEach(b => {
+      const on = b.dataset.msType === activeMsType;
+      b.className = `ms-type-btn py-2 rounded-xl border text-xs font-extrabold ${on ? 'bg-amber-600 text-white border-amber-300' : 'bg-slate-950 text-slate-300 border-slate-700'}`;
+    });
+    const presets = MASONRY_PRESETS[activeMsType] || [];
+    const prRow = byId('msPresetsRow');
+    if (prRow) {
+      prRow.innerHTML = presets.map((p, idx) =>
+        `<button type="button" data-ms-preset="${idx}" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-800/60 border border-slate-600 text-[10px] font-bold text-slate-200">${p.label}</button>`
+      ).join('');
+      prRow.querySelectorAll('[data-ms-preset]').forEach(b => {
+        b.onclick = () => {
+          const pr = presets[Number(b.dataset.msPreset)];
+          if (!pr) return;
+          if (byId('inpMsL')) byId('inpMsL').value = pr.L;
+          if (byId('inpMsW')) byId('inpMsW').value = pr.W;
+          if (byId('inpMsH')) byId('inpMsH').value = pr.H;
+          if (byId('inpMsJ')) byId('inpMsJ').value = pr.J;
+          updateMsCalcPreview();
+        };
+      });
+    }
+    if (byId('inpMsL')) byId('inpMsL').value = cur.L;
+    if (byId('inpMsW')) byId('inpMsW').value = cur.W;
+    if (byId('inpMsH')) byId('inpMsH').value = cur.H;
+    if (byId('inpMsJ')) byId('inpMsJ').value = cur.J;
+    updateMsCalcPreview();
+  }
+
+  function updateMsCalcPreview() {
+    const m = calcMasonryMetrics({
+      L: byId('inpMsL')?.value,
+      W: byId('inpMsW')?.value,
+      H: byId('inpMsH')?.value,
+      J: byId('inpMsJ')?.value
+    });
+    const box = byId('msCalcSummary');
+    if (!box) return;
+    const typeAr = { brick: 'طوبة حمراء', block: 'بلوكة', stone: 'حجر' }[activeMsType] || 'وحدة';
+    box.innerHTML = `
+      <div class="bg-slate-900 rounded-lg p-2 text-center border border-slate-800">
+        <div class="text-[10px] text-slate-400">عدد الوحدات / م³ مباني</div>
+        <div class="text-base font-extrabold text-amber-300 ltr">${m.unitsPerM3.toLocaleString('en-US')} ${typeAr}/m³</div>
+      </div>
+      <div class="bg-slate-900 rounded-lg p-2 text-center border border-slate-800">
+        <div class="text-[10px] text-slate-400">عدد الوحدات / م² واجهة</div>
+        <div class="text-base font-extrabold text-sky-300 ltr">${m.unitsPerM2.toLocaleString('en-US')} ${typeAr}/m²</div>
+      </div>
+      <div class="bg-slate-900 rounded-lg p-2 text-center border border-slate-800">
+        <div class="text-[10px] text-slate-400">حجم الوحدة الصافي</div>
+        <div class="text-xs font-bold text-slate-200 ltr">${m.unitVolCm3.toFixed(0)} cm³</div>
+      </div>
+      <div class="bg-slate-900 rounded-lg p-2 text-center border border-slate-800">
+        <div class="text-[10px] text-slate-400">المونة التقديرية / م³</div>
+        <div class="text-xs font-bold text-emerald-300 ltr">${m.mortarPerM3.toFixed(2)} m³</div>
+      </div>`;
+  }
+
+  function openMasonryModal() {
+    const selMat = byId('selWB3DMat');
+    if (selMat && (selMat.value === 'brick' || selMat.value === 'block' || selMat.value === 'stone')) {
+      activeMsType = selMat.value;
+    }
+    renderMasonrySpecModal();
+    byId('masonrySpecModal')?.classList.remove('hidden');
+  }
+
+  function initV1248() {
+    // Backup Center bindings
+    byId('btnOpenBackupCenter')?.addEventListener('click', openBackupCenter);
+    byId('btnCloseBackupCenter')?.addEventListener('click', () => byId('backupCenterModal')?.classList.add('hidden'));
+    byId('backupCenterModal')?.addEventListener('click', e => {
+      if (e.target.id === 'backupCenterModal') byId('backupCenterModal')?.classList.add('hidden');
+    });
+
+    const getFname = () => `SAAD_structLab_Backup_${new Date().toISOString().slice(0,10)}.json`;
+    byId('btnBCDownloadFile')?.addEventListener('click', () => {
+      const json = JSON.stringify(collectFullBackupObject(), null, 2);
+      smartDownloadText(getFname(), json, 'application/octet-stream');
+    });
+    byId('btnBCShareFile')?.addEventListener('click', () => {
+      const json = JSON.stringify(collectFullBackupObject(), null, 2);
+      shareBackupFile(getFname(), json);
+    });
+    byId('btnBCCopyJson')?.addEventListener('click', () => {
+      const json = JSON.stringify(collectFullBackupObject(), null, 2);
+      copyBackupText(json);
+    });
+    byId('btnBCSaveLocalSnap')?.addEventListener('click', () => saveAutoSnap());
+
+    byId('inpBCRestoreFile')?.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          restoreFullBackupObject(JSON.parse(String(r.result || '{}')));
+          setBcMsg('تم استيراد واستعادة النسخة الاحتياطية بنجاح ✓');
+          if (typeof showToast === 'function') showToast('تمت استعادة النسخة الاحتياطية بنجاح ✓');
+        } catch (err) { setBcMsg('خطأ في قراءة ملف JSON', true); }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    });
+
+    byId('btnBCRestorePaste')?.addEventListener('click', () => {
+      const raw = (byId('txtBCPasteJson')?.value || '').trim();
+      if (!raw) { setBcMsg('الصق نص JSON أولاً', true); return; }
+      try {
+        restoreFullBackupObject(JSON.parse(raw));
+        setBcMsg('تمت الاستعادة من النص بنجاح ✓');
+        if (typeof showToast === 'function') showToast('تمت استعادة النسخة الاحتياطية ✓');
+      } catch (err) { setBcMsg('صيغة JSON غير صحيحة', true); }
+    });
+
+    // Masonry Spec bindings
+    ['btnOpenMasonrySpec3D', 'btnOpenMasonrySpecBBS', 'btnOpenMasonrySpecWB'].forEach(id => {
+      byId(id)?.addEventListener('click', openMasonryModal);
+    });
+    byId('btnCloseMasonrySpec')?.addEventListener('click', () => byId('masonrySpecModal')?.classList.add('hidden'));
+    byId('masonrySpecModal')?.addEventListener('click', e => {
+      if (e.target.id === 'masonrySpecModal') byId('masonrySpecModal')?.classList.add('hidden');
+    });
+    document.querySelectorAll('.ms-type-btn').forEach(b => {
+      b.onclick = () => { activeMsType = b.dataset.msType; renderMasonrySpecModal(); };
+    });
+    ['inpMsL', 'inpMsW', 'inpMsH', 'inpMsJ'].forEach(id => {
+      byId(id)?.addEventListener('input', updateMsCalcPreview);
+    });
+    byId('btnSaveMasonrySpec')?.addEventListener('click', () => {
+      const all = loadMasonryAll();
+      all[activeMsType] = {
+        L: Math.max(1, parseFloat(byId('inpMsL')?.value) || 20),
+        W: Math.max(1, parseFloat(byId('inpMsW')?.value) || 10),
+        H: Math.max(1, parseFloat(byId('inpMsH')?.value) || 5.5),
+        J: Math.max(0, parseFloat(byId('inpMsJ')?.value) || 1.2)
+      };
+      try { localStorage.setItem(MASONRY_KEY, JSON.stringify(all)); } catch (e) {}
+      const selMat = byId('selWB3DMat');
+      if (selMat) {
+        selMat.value = activeMsType;
+        selMat.dispatchEvent(new Event('change'));
+      }
+      const m = calcMasonryMetrics(all[activeMsType]);
+      byId('masonrySpecModal')?.classList.add('hidden');
+      if (typeof showToast === 'function') showToast(`تم حفظ المقاس (${m.L}×${m.W}×${m.H}cm) — ${m.unitsPerM3} وحدة/م³`);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV1248);
+  else initV1248();
 })();
 </script>
 </body>

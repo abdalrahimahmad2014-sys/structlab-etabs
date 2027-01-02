@@ -1783,6 +1783,7 @@
             </select>
             <button id="btnWB3DRoofToggle" type="button" class="shrink-0 whitespace-nowrap bg-orange-500/20 hover:bg-orange-500/35 text-orange-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-orange-400/60 backdrop-blur" title="إظهار أو إخفاء البلاطة العلوية لرؤية الغرف بالداخل">🏠 السقف: ✓</button>
             <button id="btnWB3DOpenings" type="button" class="shrink-0 whitespace-nowrap bg-sky-500/20 hover:bg-sky-500/35 text-sky-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-sky-400/60 backdrop-blur" title="إظهار أو إخفاء الأبواب والشبابيك والأعتاب">🪟 الفتحات: ✓</button>
+            <button id="btnWB3DUseArchOpens" type="button" class="shrink-0 whitespace-nowrap bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-cyan-400/60 backdrop-blur" title="ربط الأبواب والشبابيك اليدوية من المسقط المعماري مباشرة داخل المجسم 3D">📌 فتحات المعماري: ✓</button>
             <button id="btnWB3DStripFtg" type="button" class="shrink-0 whitespace-nowrap bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-100 text-[10px] font-bold px-1.5 py-1 rounded-md border border-emerald-400/60 backdrop-blur" title="إظهار أو إخفاء الأساس الشريطي وطبقة DPC وأحزمة الربط">🧱 الأساس/الأحزمة: ✓</button>
             <button id="btnWB3DRebarToggle" type="button" class="shrink-0 whitespace-nowrap bg-slate-900/90 hover:bg-amber-600 text-amber-300 text-[10px] font-extrabold px-1.5 py-1 rounded-md border border-amber-500/60 backdrop-blur" title="إظهار تسليح الأساس الشريطي وأحزمة الربط والأعتاب داخل الثري دي">🔩 التسليح</button>
             <button id="btnWB3DFocusFtg" type="button" class="shrink-0 whitespace-nowrap bg-slate-900/90 hover:bg-cyan-700 text-cyan-200 text-[10px] font-bold px-1.5 py-1 rounded-md border border-cyan-500/50 backdrop-blur" title="تقريب الكاميرا على الأساس الشريطي والتسليح">🎯 أساس</button>
@@ -3983,6 +3984,26 @@
                 <button id="btnArchClearCols" type="button" class="px-2 py-1 rounded-lg bg-amber-900/50 hover:bg-amber-800/60 text-amber-200 border border-amber-500/40 text-[10px] font-bold">مسح الأعمدة</button>
                 <button id="btnArchClearRooms" type="button" class="px-2 py-1 rounded-lg bg-rose-900/50 hover:bg-rose-800/60 text-rose-200 border border-rose-500/40 text-[10px] font-bold">مسح الغرف</button>
               </div>
+            <div id="archOpeningsPanel" class="mt-2 pt-2 border-t border-slate-700/70 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[10.5px] font-bold text-cyan-300">🚪/🪟 وضع الأبواب والشبابيك يدوياً على الجدران:</span>
+                <div class="flex items-center gap-1">
+                  <span id="archOpenCountBadge" class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-[9.5px] font-bold text-slate-300">0 فتحة يدوية</span>
+                  <button id="btnArchOpenMode" type="button" class="px-2 py-1 rounded-lg bg-cyan-700/45 hover:bg-cyan-600/60 text-cyan-100 border border-cyan-400/60 text-[10px] font-bold">تفعيل وضع الفتحات</button>
+                  <button id="btnArchClearOpens" type="button" class="px-2 py-1 rounded-lg bg-rose-900/45 hover:bg-rose-800/60 text-rose-200 border border-rose-500/40 text-[10px] font-bold">مسح الفتحات</button>
+                </div>
+              </div>
+              <div id="archOpenBrushBar" class="hidden flex-nowrap overflow-x-auto items-center gap-1 pb-0.5">
+                <button type="button" data-open-brush="D1" class="arch-open-brush shrink-0 px-2 py-1 rounded-lg bg-amber-900/50 text-amber-100 border border-amber-500/50 text-[10px] font-bold whitespace-nowrap">🚪 D1 رئيسي (1.2m)</button>
+                <button type="button" data-open-brush="D2" class="arch-open-brush shrink-0 px-2 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-600 text-[10px] font-bold whitespace-nowrap">🚪 D2 غرفة (0.9m)</button>
+                <button type="button" data-open-brush="D3" class="arch-open-brush shrink-0 px-2 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-600 text-[10px] font-bold whitespace-nowrap">🚪 D3 خدمة (0.8m)</button>
+                <button type="button" data-open-brush="W1" class="arch-open-brush shrink-0 px-2 py-1 rounded-lg bg-sky-900/50 text-sky-100 border border-sky-500/50 text-[10px] font-bold whitespace-nowrap">🪟 W1 كبير (1.6m)</button>
+                <button type="button" data-open-brush="W2" class="arch-open-brush shrink-0 px-2 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-600 text-[10px] font-bold whitespace-nowrap">🪟 W2 قياسي (1.2m)</button>
+                <button type="button" data-open-brush="W3" class="arch-open-brush shrink-0 px-2 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-600 text-[10px] font-bold whitespace-nowrap">🪟 W3 تهوية (0.6m)</button>
+                <button type="button" data-open-brush="erase" class="arch-open-brush shrink-0 px-2 py-1 rounded-lg bg-rose-900/50 text-rose-200 border border-rose-500/50 text-[10px] font-bold whitespace-nowrap">✕ حذف فتحة</button>
+              </div>
+              <div id="archOpenHint" class="hidden text-[9.5px] text-cyan-200/90 leading-snug">اضغط على أي خط جدار (أفقي أو رأسي) في المسقط لوضع الفتحة. الضغط مرة أخرى على نفس الفتحة يحرّك موقعها (وسط ← بداية ← نهاية) أو يعكس اتجاه فتح الباب.</div>
+            </div>
             </div>
             <div id="archRoomPalette" class="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 text-[10.5px] pb-1">
               <button type="button" data-room="Reception" class="arch-brush-btn shrink-0 px-2.5 py-1 rounded-lg border font-bold bg-emerald-600/30 border-emerald-400 text-emerald-100">استقبال (Reception)</button>
@@ -17193,6 +17214,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     })(),
     freeCad: (function(){ try { const d = JSON.parse(localStorage.getItem('saad_arch_freecad_v1') || '{}'); return { cols: Array.isArray(d.cols)?d.cols:[], beams: Array.isArray(d.beams)?d.beams:[], slabs: Array.isArray(d.slabs)?d.slabs:[], hist: [] }; } catch(e){ return { cols: [], beams: [], slabs: [], hist: [] }; } })(),
     manualCols: (function(){ try { return JSON.parse(localStorage.getItem('saad_arch_manual_cols_v1') || '{}') || {}; } catch(e){ return {}; } })(),
+    openMode: false,
+    openBrush: 'D2',
+    openings: (function(){ try { return JSON.parse(localStorage.getItem('saad_arch_openings_v1') || '{}') || {}; } catch(e){ return {}; } })(),
     bayRooms: (function(){ try { return JSON.parse(localStorage.getItem('saad_arch_bay_rooms_v1') || '{}') || {}; } catch(e){ return {}; } })()
   };
 
@@ -17741,6 +17765,115 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
     out += renderDimV(ox - 39, sy(0), sy(m.Ly), m.Ly.toFixed(2) + ' m', p);
 
+    // === v12.46 MANUAL DOORS & WINDOWS LAYER + WALL HIT ZONES ===
+    const OPEN_CATALOG = {
+      D1: { kind: 'door',   w: 1.20, h: 2.20, label: 'D1', type: 'باب رئيسي مزدوج' },
+      D2: { kind: 'door',   w: 0.90, h: 2.10, label: 'D2', type: 'باب غرف داخلي' },
+      D3: { kind: 'door',   w: 0.80, h: 2.10, label: 'D3', type: 'باب حمام / مطبخ' },
+      W1: { kind: 'window', w: 1.60, h: 1.30, label: 'W1', type: 'شباك كبير' },
+      W2: { kind: 'window', w: 1.20, h: 1.20, label: 'W2', type: 'شباك قياسي' },
+      W3: { kind: 'window', w: 0.60, h: 0.60, label: 'W3', type: 'شباك تهوية' }
+    };
+    const drawManualOpeningOnSeg = (key, axis, x1, y1, x2, y2, op) => {
+      const spec = OPEN_CATALOG[op.code] || OPEN_CATALOG.D2;
+      const segPx = Math.hypot(x2 - x1, y2 - y1);
+      const ow = Math.min(segPx - 6, Math.max(10, (op.w || spec.w) * sc));
+      if (ow < 8) return;
+      const posFrac = op.pos === 'start' ? 0.28 : (op.pos === 'end' ? 0.72 : 0.50);
+      const dirSign = op.flip ? -1 : 1;
+
+      if (axis === 'H') {
+        const cx = x1 + (x2 - x1) * posFrac;
+        const clampedCx = Math.max(x1 + ow / 2 + 2, Math.min(x2 - ow / 2 - 2, cx));
+        const oy = y1;
+        // Clear wall segment
+        out += `<rect x="${(clampedCx - ow / 2).toFixed(1)}" y="${(oy - wt / 2 - 1).toFixed(1)}" width="${ow.toFixed(1)}" height="${(wt + 2).toFixed(1)}" fill="${p.bg}"/>`;
+        if (spec.kind === 'window') {
+          out += `<rect x="${(clampedCx - ow / 2).toFixed(1)}" y="${(oy - wt / 2).toFixed(1)}" width="${ow.toFixed(1)}" height="${wt.toFixed(1)}" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.5"/>`;
+          out += `<line x1="${(clampedCx - ow / 2).toFixed(1)}" y1="${oy.toFixed(1)}" x2="${(clampedCx + ow / 2).toFixed(1)}" y2="${oy.toFixed(1)}" stroke="#0ea5e9" stroke-width="1.2"/>`;
+          out += `<text x="${clampedCx.toFixed(1)}" y="${(oy - wt / 2 - 3).toFixed(1)}" fill="#0284c7" font-size="7.2" font-weight="700" text-anchor="middle">${spec.label}</text>`;
+        } else {
+          const hx = op.flip ? (clampedCx + ow / 2) : (clampedCx - ow / 2);
+          const lx = op.flip ? (clampedCx - ow / 2) : (clampedCx + ow / 2);
+          const dr = ow;
+          const dySwing = dirSign * dr;
+          // Door leaf
+          out += `<line x1="${hx.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${(oy + dySwing).toFixed(1)}" stroke="#d97706" stroke-width="2.1"/>`;
+          // Arc
+          const sweep = op.flip ? (dirSign > 0 ? 1 : 0) : (dirSign > 0 ? 0 : 1);
+          out += `<path d="M ${hx.toFixed(1)} ${(oy + dySwing).toFixed(1)} A ${dr.toFixed(1)} ${dr.toFixed(1)} 0 0 ${sweep} ${lx.toFixed(1)} ${oy.toFixed(1)}" fill="rgba(245,158,11,0.08)" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+          // Jamb ticks
+          out += `<line x1="${(clampedCx - ow / 2).toFixed(1)}" y1="${(oy - wt / 2).toFixed(1)}" x2="${(clampedCx - ow / 2).toFixed(1)}" y2="${(oy + wt / 2).toFixed(1)}" stroke="#d97706" stroke-width="1.6"/>`;
+          out += `<line x1="${(clampedCx + ow / 2).toFixed(1)}" y1="${(oy - wt / 2).toFixed(1)}" x2="${(clampedCx + ow / 2).toFixed(1)}" y2="${(oy + wt / 2).toFixed(1)}" stroke="#d97706" stroke-width="1.6"/>`;
+          out += `<text x="${clampedCx.toFixed(1)}" y="${(oy + (dirSign > 0 ? -wt / 2 - 3 : wt / 2 + 8)).toFixed(1)}" fill="#b45309" font-size="7.2" font-weight="700" text-anchor="middle">${spec.label}</text>`;
+        }
+      } else {
+        const cy = y1 + (y2 - y1) * posFrac;
+        const clampedCy = Math.max(y1 + ow / 2 + 2, Math.min(y2 - ow / 2 - 2, cy));
+        const oxw = x1;
+        out += `<rect x="${(oxw - wt / 2 - 1).toFixed(1)}" y="${(clampedCy - ow / 2).toFixed(1)}" width="${(wt + 2).toFixed(1)}" height="${ow.toFixed(1)}" fill="${p.bg}"/>`;
+        if (spec.kind === 'window') {
+          out += `<rect x="${(oxw - wt / 2).toFixed(1)}" y="${(clampedCy - ow / 2).toFixed(1)}" width="${wt.toFixed(1)}" height="${ow.toFixed(1)}" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.5"/>`;
+          out += `<line x1="${oxw.toFixed(1)}" y1="${(clampedCy - ow / 2).toFixed(1)}" x2="${oxw.toFixed(1)}" y2="${(clampedCy + ow / 2).toFixed(1)}" stroke="#0ea5e9" stroke-width="1.2"/>`;
+          out += `<text x="${(oxw + wt / 2 + 8).toFixed(1)}" y="${(clampedCy + 2.5).toFixed(1)}" fill="#0284c7" font-size="7.2" font-weight="700" text-anchor="middle">${spec.label}</text>`;
+        } else {
+          const hy = op.flip ? (clampedCy + ow / 2) : (clampedCy - ow / 2);
+          const ly = op.flip ? (clampedCy - ow / 2) : (clampedCy + ow / 2);
+          const dr = ow;
+          const dxSwing = dirSign * dr;
+          out += `<line x1="${oxw.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${(oxw + dxSwing).toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#d97706" stroke-width="2.1"/>`;
+          const sweep = op.flip ? (dirSign > 0 ? 0 : 1) : (dirSign > 0 ? 1 : 0);
+          out += `<path d="M ${(oxw + dxSwing).toFixed(1)} ${hy.toFixed(1)} A ${dr.toFixed(1)} ${dr.toFixed(1)} 0 0 ${sweep} ${oxw.toFixed(1)} ${ly.toFixed(1)}" fill="rgba(245,158,11,0.08)" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+          out += `<line x1="${(oxw - wt / 2).toFixed(1)}" y1="${(clampedCy - ow / 2).toFixed(1)}" x2="${(oxw + wt / 2).toFixed(1)}" y2="${(clampedCy - ow / 2).toFixed(1)}" stroke="#d97706" stroke-width="1.6"/>`;
+          out += `<line x1="${(oxw - wt / 2).toFixed(1)}" y1="${(clampedCy + ow / 2).toFixed(1)}" x2="${(oxw + wt / 2).toFixed(1)}" y2="${(clampedCy + ow / 2).toFixed(1)}" stroke="#d97706" stroke-width="1.6"/>`;
+          out += `<text x="${(oxw + (dirSign > 0 ? -wt / 2 - 9 : wt / 2 + 9)).toFixed(1)}" y="${(clampedCy + 2.5).toFixed(1)}" fill="#b45309" font-size="7.2" font-weight="700" text-anchor="middle">${spec.label}</text>`;
+        }
+      }
+    };
+
+    // Draw all saved manual openings
+    const _ops = archState.openings || {};
+    Object.keys(_ops).forEach(k => {
+      const op = _ops[k];
+      if (!op || !op.code) return;
+      const parts = k.split(':');
+      if (parts.length !== 2) return;
+      const axis = parts[0];
+      const ij = parts[1].split(',').map(Number);
+      if (ij.length !== 2) return;
+      const [i, j] = ij;
+      if (axis === 'H' && i >= 0 && i < m.spX.length && j >= 0 && j < m.ys.length) {
+        drawManualOpeningOnSeg(k, 'H', sx(m.xs[i]), sy(m.ys[j]), sx(m.xs[i + 1]), sy(m.ys[j]), op);
+      } else if (axis === 'V' && i >= 0 && i < m.xs.length && j >= 0 && j < m.spY.length) {
+        drawManualOpeningOnSeg(k, 'V', sx(m.xs[i]), sy(m.ys[j]), sx(m.xs[i]), sy(m.ys[j + 1]), op);
+      }
+    });
+
+    // Interactive wall hit zones when openMode is enabled
+    if (archState.openMode) {
+      const hitStroke = Math.max(12, wt + 8);
+      m.ys.forEach((yv, j) => {
+        m.spX.forEach((dx, i) => {
+          const wk = `H:${i},${j}`;
+          const hasOp = !!_ops[wk];
+          const x1 = sx(m.xs[i]) + 6, x2 = sx(m.xs[i + 1]) - 6, yy = sy(yv);
+          if (x2 > x1) {
+            out += `<line data-arch-wall="${wk}" x1="${x1.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${hasOp ? '#f59e0b' : '#06b6d4'}" stroke-opacity="${hasOp ? '0.45' : '0.32'}" stroke-width="${hitStroke.toFixed(1)}" stroke-linecap="round" style="cursor:pointer;"/>`;
+          }
+        });
+      });
+      m.xs.forEach((xv, i) => {
+        m.spY.forEach((dy, j) => {
+          const wk = `V:${i},${j}`;
+          const hasOp = !!_ops[wk];
+          const y1 = sy(m.ys[j]) + 6, y2 = sy(m.ys[j + 1]) - 6, xx = sx(xv);
+          if (y2 > y1) {
+            out += `<line data-arch-wall="${wk}" x1="${xx.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${xx.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${hasOp ? '#f59e0b' : '#06b6d4'}" stroke-opacity="${hasOp ? '0.45' : '0.32'}" stroke-width="${hitStroke.toFixed(1)}" stroke-linecap="round" style="cursor:pointer;"/>`;
+          }
+        });
+      });
+    }
+
     out += renderFreeCadOverlay(sx, sy, sc, p, 'arch');
     if (archState.layers.title) {
       out += renderNorthArrow(W - 34, 34, p);
@@ -18199,8 +18332,30 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const sp = OPENING_SPEC[room] || { d: 'D2', dw: '0.90 × 2.10 m', dType: 'باب داخلي', w: 'W2', ww: '1.20 × 1.20 m' };
         if (sp.d && sp.d !== '—') doorCounts[sp.d] = (doorCounts[sp.d] || { qty: 0, size: sp.dw, type: sp.dType }), doorCounts[sp.d].qty++;
         if (sp.w && sp.w !== '—') winCounts[sp.w] = (winCounts[sp.w] || { qty: 0, size: sp.ww }), winCounts[sp.w].qty++;
+        // (manual openings merged right after loop)
         rows.push({ bay: `${colLabel(i)}-${colLabel(i + 1)} / ${j + 1}-${j + 2}`, room, ar: ROOM_AR[room] || room, dim: `${dx.toFixed(2)}×${dy.toFixed(2)}`, area, d: sp.d, w: sp.w });
       });
+    });
+
+    // Merge manually placed openings (v12.46) into Door & Window schedule
+    const _mSpecV1246 = {
+      D1: { kind: 'door', size: '1.20 × 2.20 m', type: 'باب رئيسي مزدوج (يدوي)' },
+      D2: { kind: 'door', size: '0.90 × 2.10 m', type: 'باب غرف داخلي (يدوي)' },
+      D3: { kind: 'door', size: '0.80 × 2.10 m', type: 'باب حمام/مطبخ (يدوي)' },
+      W1: { kind: 'window', size: '1.60 × 1.30 m', type: 'شباك كبير (يدوي)' },
+      W2: { kind: 'window', size: '1.20 × 1.20 m', type: 'شباك قياسي (يدوي)' },
+      W3: { kind: 'window', size: '0.60 × 0.60 m', type: 'شباك تهوية (يدوي)' }
+    };
+    Object.values(archState.openings || {}).forEach(op => {
+      const ms = _mSpecV1246[op && op.code];
+      if (!ms) return;
+      if (ms.kind === 'door') {
+        if (!doorCounts[op.code]) doorCounts[op.code] = { qty: 0, size: ms.size, type: ms.type };
+        doorCounts[op.code].qty++;
+      } else {
+        if (!winCounts[op.code]) winCounts[op.code] = { qty: 0, size: ms.size };
+        winCounts[op.code].qty++;
+      }
     });
 
     const totalArea = m.Lx * m.Ly;
@@ -18693,6 +18848,45 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     }
     if (byId('svgArchPlanWrap')) {
       byId('svgArchPlanWrap').addEventListener('click', ev => {
+        // v12.46 Manual Doors & Windows click handler
+        if (archState.openMode) {
+          const wallTarget = ev.target && ev.target.closest ? ev.target.closest('[data-arch-wall]') : null;
+          if (wallTarget) {
+            const wk = wallTarget.getAttribute('data-arch-wall');
+            if (wk) {
+              if (!archState.openings) archState.openings = {};
+              const brush = archState.openBrush || 'D2';
+              if (brush === 'erase') {
+                if (archState.openings[wk]) {
+                  delete archState.openings[wk];
+                  try { localStorage.setItem('saad_arch_openings_v1', JSON.stringify(archState.openings)); } catch (e) {}
+                  if (typeof showToast === 'function') showToast('تم حذف الفتحة من الجدار');
+                }
+              } else {
+                const specs = {
+                  D1: { w: 1.20, h: 2.20 }, D2: { w: 0.90, h: 2.10 }, D3: { w: 0.80, h: 2.10 },
+                  W1: { w: 1.60, h: 1.30 }, W2: { w: 1.20, h: 1.20 }, W3: { w: 0.60, h: 0.60 }
+                };
+                const existing = archState.openings[wk];
+                if (existing && existing.code === brush) {
+                  // Cycle position: center -> start -> end -> flip
+                  const order = ['center', 'start', 'end'];
+                  const idx = order.indexOf(existing.pos || 'center');
+                  if (idx < 2) existing.pos = order[idx + 1];
+                  else { existing.pos = 'center'; existing.flip = existing.flip ? 0 : 1; }
+                } else {
+                  const sp = specs[brush] || { w: 0.90, h: 2.10 };
+                  archState.openings[wk] = { code: brush, w: sp.w, h: sp.h, pos: 'center', flip: 0 };
+                }
+                try { localStorage.setItem('saad_arch_openings_v1', JSON.stringify(archState.openings)); } catch (e) {}
+              }
+              refreshOpeningsUI();
+              renderArchSuite();
+              return;
+            }
+          }
+          return;
+        }
         const colTarget = ev.target && ev.target.closest ? ev.target.closest('[data-arch-col]') : null;
         if (colTarget) {
           const ck = colTarget.getAttribute('data-arch-col');
@@ -18718,6 +18912,61 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         renderArchSuite();
       });
     }
+    function refreshOpeningsUI() {
+      const cnt = Object.keys(archState.openings || {}).length;
+      const badge = byId('archOpenCountBadge');
+      if (badge) badge.textContent = `${cnt} فتحة يدوية`;
+      const mBtn = byId('btnArchOpenMode');
+      if (mBtn) {
+        mBtn.className = archState.openMode
+          ? 'px-2 py-1 rounded-lg bg-cyan-500 text-slate-950 border border-cyan-200 text-[10px] font-extrabold'
+          : 'px-2 py-1 rounded-lg bg-cyan-700/45 hover:bg-cyan-600/60 text-cyan-100 border border-cyan-400/60 text-[10px] font-bold';
+        mBtn.textContent = archState.openMode ? '✓ وضع الفتحات مفعّل' : 'تفعيل وضع الفتحات';
+      }
+      const bar = byId('archOpenBrushBar');
+      if (bar) {
+        bar.classList.toggle('hidden', !archState.openMode);
+        bar.classList.toggle('flex', archState.openMode);
+      }
+      const hint = byId('archOpenHint');
+      if (hint) hint.classList.toggle('hidden', !archState.openMode);
+      document.querySelectorAll('.arch-open-brush').forEach(b => {
+        const active = b.dataset.openBrush === archState.openBrush;
+        b.classList.toggle('ring-2', active);
+        b.classList.toggle('ring-cyan-300', active);
+        b.classList.toggle('scale-[1.03]', active);
+      });
+    }
+    if (byId('btnArchOpenMode')) {
+      byId('btnArchOpenMode').onclick = () => {
+        archState.openMode = !archState.openMode;
+        if (archState.openMode) {
+          archState.colMode = false;
+          refreshColModeBtn();
+        }
+        refreshOpeningsUI();
+        renderArchSuite();
+        if (archState.openMode && typeof showToast === 'function') {
+          showToast('تم تفعيل وضع الأبواب والشبابيك — اضغط على أي خط جدار في المسقط');
+        }
+      };
+    }
+    if (byId('btnArchClearOpens')) {
+      byId('btnArchClearOpens').onclick = () => {
+        archState.openings = {};
+        try { localStorage.setItem('saad_arch_openings_v1', '{}'); } catch (e) {}
+        refreshOpeningsUI();
+        renderArchSuite();
+        if (typeof showToast === 'function') showToast('تم مسح جميع الفتحات اليدوية من المسقط المعماري');
+      };
+    }
+    document.querySelectorAll('.arch-open-brush').forEach(b => {
+      b.onclick = () => {
+        archState.openBrush = b.dataset.openBrush || 'D2';
+        refreshOpeningsUI();
+      };
+    });
+    refreshOpeningsUI();
     refreshBrushButtons();
   }
 
@@ -20374,6 +20623,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     mat: 'brick',       // 'brick' | 'block' | 'stone'
     showRoof: true,
     showOpenings: true,
+    useArchOpenings: true,
     showFoundationAndBeams: true,
     showRebar: false,
     opacity: 1.0,
@@ -20559,7 +20809,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const {
       group, axis, p1, p2, fixed, yBase, wallH, tw,
       wallMat, concMat, glassMat, frameMat, rebarMainMat, rebarTieMat,
-      isExterior, storyIdx, hasDoor, showOpenings, showRebar
+      isExterior, storyIdx, hasDoor, showOpenings, showRebar, manualOp
     } = opts;
     const len = Math.abs(p2 - p1);
     if (len < 0.25) return { vol: 0, lintels: 0, lintelLen: 0 };
@@ -20594,6 +20844,68 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         addStirrupLoop(group, axis, pMid + d, fixed, yCenter, offW * 2, offH * 2, rT, rebarTieMat);
       }
     };
+
+    // v12.47: Render exact manually placed door/window from Arch plan if provided
+    if (manualOp && manualOp.code) {
+      if (!showOpenings) {
+        addSeg(p1, p2, yBase, wallH, wallMat);
+        return { vol: len * wallH * tw, lintels: 0, lintelLen: 0 };
+      }
+      const isWin = manualOp.code.startsWith('W');
+      const posFrac = manualOp.pos === 'start' ? 0.28 : (manualOp.pos === 'end' ? 0.72 : 0.50);
+      const rawMid = p1 + (p2 - p1) * posFrac;
+      const reqW = Number(manualOp.w) || (isWin ? 1.2 : 0.9);
+      const ow = Math.min(len - 0.30, Math.max(0.45, reqW));
+      const cMid = Math.max(p1 + ow / 2 + 0.12, Math.min(p2 - ow / 2 - 0.12, rawMid));
+      const a = cMid - ow / 2, b = cMid + ow / 2;
+      const lLen = Math.min(len - 0.04, ow + 0.45);
+
+      if (isWin) {
+        const sillH = manualOp.code === 'W3' ? 1.55 : 0.92;
+        const winH = Math.min(Number(manualOp.h) || 1.2, Math.max(0.42, wallH - sillH - 0.30));
+        addSeg(p1, a, yBase, wallH);
+        addSeg(b, p2, yBase, wallH);
+        addSeg(a, b, yBase, sillH);
+        addSeg(a, b, yBase + sillH + winH, wallH - (sillH + winH));
+        const frT = 0.055;
+        if (axis === 'x') {
+          group.add(makeBox(ow, winH, 0.04, glassMat, cMid, yBase + sillH + winH / 2, fixed));
+          group.add(makeBox(ow, frT, tw * 0.85, frameMat, cMid, yBase + sillH + frT / 2, fixed));
+          group.add(makeBox(ow, frT, tw * 0.85, frameMat, cMid, yBase + sillH + winH - frT / 2, fixed));
+          group.add(makeBox(frT, winH, tw * 0.85, frameMat, a + frT / 2, yBase + sillH + winH / 2, fixed));
+          group.add(makeBox(frT, winH, tw * 0.85, frameMat, b - frT / 2, yBase + sillH + winH / 2, fixed));
+          if (ow >= 1.0) group.add(makeBox(frT * 0.8, winH, tw * 0.55, frameMat, cMid, yBase + sillH + winH / 2, fixed));
+          group.add(makeBox(lLen, 0.18, tw + 0.03, concMat, cMid, yBase + sillH + winH + 0.09, fixed));
+          group.add(makeBox(ow + 0.14, 0.06, tw + 0.07, concMat, cMid, yBase + sillH - 0.02, fixed));
+        } else {
+          group.add(makeBox(0.04, winH, ow, glassMat, fixed, yBase + sillH + winH / 2, cMid));
+          group.add(makeBox(tw * 0.85, frT, ow, frameMat, fixed, yBase + sillH + frT / 2, cMid));
+          group.add(makeBox(tw * 0.85, frT, ow, frameMat, fixed, yBase + sillH + winH - frT / 2, cMid));
+          group.add(makeBox(tw * 0.85, winH, frT, frameMat, fixed, yBase + sillH + winH / 2, a + frT / 2));
+          group.add(makeBox(tw * 0.85, winH, frT, frameMat, fixed, yBase + sillH + winH / 2, b - frT / 2));
+          if (ow >= 1.0) group.add(makeBox(tw * 0.55, winH, frT * 0.8, frameMat, fixed, yBase + sillH + winH / 2, cMid));
+          group.add(makeBox(tw + 0.03, 0.18, lLen, concMat, fixed, yBase + sillH + winH + 0.09, cMid));
+          group.add(makeBox(tw + 0.07, 0.06, ow + 0.14, concMat, fixed, yBase + sillH - 0.02, cMid));
+        }
+        addLintelRebar(lLen, yBase + sillH + winH + 0.09);
+        return { vol: (len * wallH - ow * winH) * tw, lintels: 1, lintelLen: lLen };
+      } else {
+        const dh = Math.min(Number(manualOp.h) || 2.1, Math.max(1.75, wallH - 0.25));
+        addSeg(p1, a, yBase, wallH);
+        addSeg(b, p2, yBase, wallH);
+        addSeg(a, b, yBase + dh, wallH - dh);
+        const dMat = new THREE.MeshStandardMaterial({ color: manualOp.code === 'D1' ? 0x5c3a21 : (manualOp.code === 'D3' ? 0x64748b : 0x7c4d2b), roughness: 0.72, transparent: wb3d.opacity < 0.99, opacity: wb3d.opacity });
+        if (axis === 'x') {
+          group.add(makeBox(ow - 0.04, dh - 0.02, tw * 0.28, dMat, cMid, yBase + dh / 2, fixed));
+          group.add(makeBox(lLen, 0.19, tw + 0.03, concMat, cMid, yBase + dh + 0.095, fixed));
+        } else {
+          group.add(makeBox(tw * 0.28, dh - 0.02, ow - 0.04, dMat, fixed, yBase + dh / 2, cMid));
+          group.add(makeBox(tw + 0.03, 0.19, lLen, concMat, fixed, yBase + dh + 0.095, cMid));
+        }
+        addLintelRebar(lLen, yBase + dh + 0.095);
+        return { vol: (len * wallH - ow * dh) * tw, lintels: 1, lintelLen: lLen };
+      }
+    }
 
     if (!showOpenings || len < 1.65) {
       addSeg(p1, p2, yBase, wallH, wallMat);
@@ -20903,6 +21215,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     let concVol = 0;
     let lintelCount = 0;
     let totalLintelLen = 0;
+    let archManualOpens = {};
+    try { archManualOpens = JSON.parse(localStorage.getItem('saad_arch_openings_v1') || '{}') || {}; } catch (e) {}
+    const archOpenKeys = Object.keys(archManualOpens);
+    const hasArchOpens = wb3d.useArchOpenings && wb3d.source === 'grid' && archOpenKeys.length > 0;
 
     const ftgW = Math.max(0.65, p.tw * 3.0);
     const ftgH = 0.32;
@@ -20984,8 +21300,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             yBase, wallH, tw: p.tw,
             wallMat, concMat, glassMat, frameMat, rebarMainMat, rebarTieMat,
             isExterior: isExt, storyIdx: s, hasDoor: isFrontDoor,
-            showOpenings: wb3d.showOpenings && p.openPct > 0,
-            showRebar: wb3d.showRebar
+            showOpenings: wb3d.showOpenings && (hasArchOpens ? !!archManualOpens[`H:${i},${j}`] : p.openPct > 0),
+            showRebar: wb3d.showRebar,
+            manualOp: hasArchOpens ? (archManualOpens[`H:${i},${j}`] || null) : null
           });
           masonryVol += res.vol;
           lintelCount += res.lintels;
@@ -21019,8 +21336,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             yBase, wallH, tw: p.tw,
             wallMat, concMat, glassMat, frameMat, rebarMainMat, rebarTieMat,
             isExterior: isExt, storyIdx: s, hasDoor: false,
-            showOpenings: wb3d.showOpenings && p.openPct > 0,
-            showRebar: wb3d.showRebar
+            showOpenings: wb3d.showOpenings && (hasArchOpens ? !!archManualOpens[`V:${i},${j}`] : p.openPct > 0),
+            showRebar: wb3d.showRebar,
+            manualOp: hasArchOpens ? (archManualOpens[`V:${i},${j}`] || null) : null
           });
           masonryVol += res.vol;
           lintelCount += res.lintels;
@@ -21097,6 +21415,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       badge.innerHTML =
         `<div class="font-extrabold text-orange-300">🧱 ${p.label} — 3D ${wb3d.showRebar ? '+ 🔩 تسليح' : ''}</div>` +
         `<div>الأبعاد: <b class="ltr">${p.Lx.toFixed(1)}×${p.Ly.toFixed(1)}m</b> · طوابق: <b>${p.nStories}</b> · سُمك: <b class="ltr">${Math.round(p.tw * 100)}cm</b> (${matAr})</div>` +
+        (hasArchOpens ? `<div class="text-cyan-300 font-bold">📌 مربوط بفتحات المعماري اليدوية: ${archOpenKeys.length} فتحة</div>` : '') +
         `<div>المباني: <b class="ltr">${masonryVol.toFixed(1)} m³</b> (${d.masonryUnits.toLocaleString('en-US')} ${d.unitLabel}) · الخرسانة: <b class="ltr">${concVol.toFixed(1)} m³</b></div>` +
         `<div>إجمالي الحديد (BBS): <b class="ltr text-amber-300">${(d.totalRebarKg / 1000).toFixed(2)} طن</b> (${d.totalRebarKg.toFixed(0)} kg)</div>`;
       badge.classList.remove('hidden');
@@ -21121,6 +21440,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (rBtn) rBtn.textContent = wb3d.showRoof ? '🏠 السقف: ✓' : '🏠 السقف: ✗';
     const oBtn = byId('btnWB3DOpenings');
     if (oBtn) oBtn.textContent = wb3d.showOpenings ? '🪟 الفتحات: ✓' : '🪟 الفتحات: ✗';
+    const aoBtn = byId('btnWB3DUseArchOpens');
+    if (aoBtn) {
+      let nAO = 0;
+      try { nAO = Object.keys(JSON.parse(localStorage.getItem('saad_arch_openings_v1') || '{}') || {}).length; } catch (e) {}
+      aoBtn.textContent = wb3d.useArchOpenings ? `📌 فتحات المعماري: ${nAO}` : '📌 فتحات تلقائية';
+    }
     const fBtn = byId('btnWB3DStripFtg');
     if (fBtn) fBtn.textContent = wb3d.showFoundationAndBeams ? '🧱 الأساس/الأحزمة: ✓' : '🧱 الأساس/الأحزمة: ✗';
     const rebBtn = byId('btnWB3DRebarToggle');
@@ -21179,6 +21504,21 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     byId('btnWB3DRoofToggle')?.addEventListener('click', () => { wb3d.showRoof = !wb3d.showRoof; syncWB3DUI(); renderWB3D(); });
     byId('btnWB3DOpenings')?.addEventListener('click', () => { wb3d.showOpenings = !wb3d.showOpenings; syncWB3DUI(); renderWB3D(); });
+    byId('btnWB3DUseArchOpens')?.addEventListener('click', () => {
+      wb3d.useArchOpenings = !wb3d.useArchOpenings;
+      let nAO = 0;
+      try { nAO = Object.keys(JSON.parse(localStorage.getItem('saad_arch_openings_v1') || '{}') || {}).length; } catch (e) {}
+      if (wb3d.useArchOpenings && nAO > 0) {
+        wb3d.source = 'grid';
+        const sel = byId('selWB3DSource');
+        if (sel) sel.value = 'grid';
+        if (typeof showToast === 'function') showToast(`تم ربط ${nAO} فتحة يدوية من المعماري في 3D 📌`);
+      } else if (wb3d.useArchOpenings && nAO === 0) {
+        if (typeof showToast === 'function') showToast('لا توجد فتحات يدوية محفوظة في تبويب المعماري بعد');
+      }
+      syncWB3DUI();
+      renderWB3D();
+    });
     byId('btnWB3DStripFtg')?.addEventListener('click', () => { wb3d.showFoundationAndBeams = !wb3d.showFoundationAndBeams; syncWB3DUI(); renderWB3D(); });
 
     byId('btnWB3DRebarToggle')?.addEventListener('click', () => {
